@@ -1,0 +1,5 @@
+echo "*.pdf" >> .gitignore
+echo "*.ppt" >> .gitignore
+echo "*.pptx" >> .gitignore
+echo "*.txt" >> .gitignore
+

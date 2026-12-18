@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title></title>
+    </head>
+    <body>
+        <?php
+        If(isset($_POST['submit']))
+        {
+            $txt_search=$_POST['txt_search'];
+                    MySql_query("SET NAMES 'UTF8'");
+                    $sql="select*from terms where term like '%txt_search%'_ORDER BY term ASC";
+                    $query=  mysql_query($sql);
+                    $num=  mysql_num_rows($query);
+                    while ($row = mysql_fetch_array($query)) {
+                        
+                        $term=$row['term'];
+                        $trans=$row['trans'];
+                        $defe=$row[defe];
+                        $picture=$row['picture'];
+                        Echo("<tr>
+                                <td> $term</td>
+                                   <td>  $trans</td>
+                                       <td>  $defe</td>
+                                           <td> <input name ='pic' type = image src='$picture'_ width='80'height='80'/</td>
+  </tr>
+  ");
+                    }
+        }
+        
+        ?>
+    </body>
+</html>

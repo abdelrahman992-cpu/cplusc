@@ -1,0 +1,86 @@
+#include<iostream>
+#include<string>
+#include<fstream>
+#include<ctype.h>
+
+using namespace std;
+
+typedef enum TokenType{BEGIN,END,READ,WRITE,ID,INTLETERAL,LPAREN,RPRAN,SEMICOLON,COMMA,ASSIGNOP,PLUSOP,MINUSOP,SCANEOF
+		};
+struct rec
+{
+char one_spelling[10];
+tokentype one_token;
+}
+element rec;
+if stream infile("data.txt");
+int j;
+char this-token[]=" ";
+void write_data()
+{
+char str[50];
+ofstream file;
+file.open("data.txt");
+cout<<"ente any string($ for finishing)";
+cin.get(str,50,'$');
+for(int i=0;i<strlen(s);i++)
+file.put(str[i]);
+file.close();}
+void read_data()
+{ ifstreamfile 1;
+file1.open("token.dat");
+file1.read(reintepret_cast<char>(& element rec),size of (elementrec));
+while(!(file1.eof()))
+{
+cout<<elementrec.one_spelling<<elementrec.onetoken<<'\n';
+file1.read(reinterpret_cast<char>(& elementrec), sizeof(elementrec));
+}
+file.close();
+}// ÌÃÌ  ›÷Ì «·„ €Ì—
+void clear_buffer()
+{
+for(int i=0; i<1;i++)
+this_token[i]='';
+}// ‰«œÌ ⁄·Ï „‰ Ì‘Ì· «·Õ—› ﬂ«—ﬂ —
+void buffer_char(char ch)
+{
+if(j<11)
+this_token[i]=ch;
+}//  —Ï this token
+tokentype check_reserved();
+{cout<<"ok"<<this_token;
+if('b'==this_token[0])
+{cout<<"b";return BEGIN;}
+else if ('e'==this_token[0])
+{cout<<"e";return END;}
+else if(strstr("read",this_token)
+return READ;
+else if(strstr("write",this_token)
+return WRITE;
+else
+{cout<<"i"; return ID;}
+token type (x,"BEGIN")||strstr(x,"begin")
+return BEGIN;
+else if(strstr(x,"END")||strstr(X,"end"))
+return END;
+else if(strstr(x,"READ")||strstr(X,"read"))
+return READ;
+else if(strstr(x,"WRITE")||strstr(X,"write"))
+return WRITE;
+return ID;
+}
+void lexical_error(charin_char)
+{
+cout<<"\n the charcter"<<in_char<<"ls an invalid input\n";
+}
+void main()
+{
+write_data();
+tokentype t;
+ofstream file;
+file.open("token.dat",ios::out|ios::binary);
+booltest=true;
+while(test)
+
+
+

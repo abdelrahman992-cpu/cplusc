@@ -1,0 +1,199 @@
+#if defined(UNICODE) && !defined(_UNICODE)
+    #define _UNICODE
+#elif defined(_UNICODE) && !defined(UNICODE)
+    #define UNICODE
+#endif
+#include <iostream>
+#include <tchar.h>
+#include <windows.h>
+HWND  Textfield , buttontow ;
+/*  Declare Windows procedure  */
+LRESULT CALLBACK WindowProcedure (HWND, UINT, WPARAM, LPARAM);
+
+/*  Make the class name into a global variable  */
+TCHAR szClassName[ ] = _T("CodeBlocksWindowsApp");
+
+int WINAPI WinMain (HINSTANCE hThisInstance,
+                     HINSTANCE hPrevInstance,
+                     LPSTR lpszArgument,
+                     int nCmdShow)
+{
+    HWND hwnd;               /* This is the handle for our window */
+    MSG messages;            /* Here messages to the application are saved */
+    WNDCLASSEX wincl;        /* Data structure for the windowclass */
+
+    /* The Window structure */
+    wincl.hInstance = hThisInstance;
+    wincl.lpszClassName = szClassName;
+    wincl.lpfnWndProc = WindowProcedure;      /* This function is called by windows */
+    wincl.style = CS_DBLCLKS;                 /* Catch double-clicks */
+    wincl.cbSize = sizeof (WNDCLASSEX);
+
+    /* Use default icon and mouse-pointer */
+    wincl.hIcon = LoadIcon (NULL, IDI_APPLICATION);
+    wincl.hIconSm = LoadIcon (NULL, IDI_APPLICATION);
+    wincl.hCursor = LoadCursor (NULL, IDC_ARROW);
+    wincl.lpszMenuName = NULL;                 /* No menu */
+    wincl.cbClsExtra = 0;                      /* No extra bytes after the window class */
+    wincl.cbWndExtra = 0;                      /* structure or the window instance */
+    /* Use Windows's default colour as the background of the window */
+    wincl.hbrBackground = (HBRUSH) COLOR_BACKGROUND;
+
+    /* Register the window class, and if it fails quit the program */
+    if (!RegisterClassEx (&wincl))
+        return 0;
+
+    /* The class is registered, let's create the program*/
+    hwnd = CreateWindowEx (
+           0,                   /* Extended possibilites for variation */
+           szClassName,         /* Classname */
+           _T("ElectroMagnetic Properties & Location For Sedimentary Rocks In Egypt"),       /* Title Text */
+           WS_OVERLAPPEDWINDOW, /* default window */
+           CW_USEDEFAULT,       /* Windows decides the position */
+           CW_USEDEFAULT,       /* where the window ends up on the screen */
+           750,                 /* The programs width */
+           700,                 /* and height in pixels */
+           HWND_DESKTOP,        /* The window is a child-window to desktop */
+           NULL,                /* No menu */
+           hThisInstance,       /* Program Instance handler */
+           NULL                 /* No Window Creation data */
+           );
+
+    /* Make the window visible on the screen */
+    ShowWindow (hwnd, nCmdShow);
+
+    /* Run the message loop. It will run until GetMessage() returns 0 */
+    while (GetMessage (&messages, NULL, 0, 0))
+    {
+        /* Translate virtual-key messages into character messages */
+        TranslateMessage(&messages);
+        /* Send message to WindowProcedure */
+        DispatchMessage(&messages);
+    }
+
+    /* The program return-value is 0 - The value that PostQuitMessage() gave */
+    return messages.wParam;
+}
+      HDC         hdc ;
+     PAINTSTRUCT ps ;
+     RECT        rect ;
+     static HWND filenamebox, donebutton ;
+      HANDLE handle;
+/*  This function is called by the Windows function DispatchMessage()  */
+
+LRESULT CALLBACK WindowProcedure (HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    switch (message)                  /* handle the messages */
+    {
+    case WM_CREATE :
+
+
+
+                        CreateWindow ("STATIC",
+                                      " THE EMP OF EGYPT COVERED IN CAIRO UNIVERSITY",WS_VISIBLE | WS_CHILD | WS_BORDER ,
+                                      190, 20 , 360 , 20 ,
+                                      hwnd ,NULL , NULL, NULL ) ;
+
+                        CreateWindow ("STATIC",
+                                     "This Project was Made by an Order from \n Dr.Mohamed Al Zahabi ,\n "
+                                     "and the students who programmed it and collected information are\n\n\n "
+                                     "Zakaria Abdelfattah , Omar Othman , Mahmoud ElHossainy , Mustafa  Ibrahim  , Mahmoud Hazem \n\n\n "
+                                     "This Project can search you for all the locations of minerals in Egypt and properties of Rocks,\n "
+                                     "Electromagnetic Prob of Egypt some Location are Covered in here ,\n"
+                                     "Ask the Search Engine about types and locations and he will reply to you with the wanted data \n"
+                                     "Remember to always have the Data entry Sheet to Write the names Correctly and Get Best Performance\n"
+                                     "When Writing Please insert all rocks in small letters and Put - then location all in capital letters  if required \n",
+                                     WS_VISIBLE | WS_CHILD | WS_BORDER ,
+                                     50 , 100 , 650 , 255,
+                                    hwnd, NULL, NULL, NULL ) ;
+                                    CreateWindow ("STATIC",
+                                     " Egypt has had a long history that goes back to predynastic times ,\n Egypt has substantial mineral resources,\n"
+                                      "including 48 million tons of tantalite (fourth largest in the world), 50 million tons of coal,\n"
+                                      "and an estimated 6.7 million ounces of gold in the Eastern Desert. \n"
+                                      "\The total real value of minerals mined was about £E102 million (US$18.7 million) in 1986 ,\n"
+                                      " up from £E60 million (US$11 million) in 1981.\n"
+                                      "The chief minerals in terms of volume output were iron ore, phosphates, and salt.\n"
+                                      " The quantities produced in 1986 were estimated at 2,048, 1,310, and 1,233 tons, respectively, compared with 2,139, 691, and 883 tons in 1981. In addition,\n"
+                                      " minor amounts of asbestos (313 tons) and quartz (19 tons) were mined in 1986.\n"
+                                      "Resource : Wikipedia",
+                                     WS_VISIBLE | WS_CHILD | WS_BORDER ,
+                                     50 , 380 , 650 , 185,
+                                    hwnd, NULL, NULL, NULL ) ;
+
+
+
+         Textfield = CreateWindow("EDIT",
+                                 "", WS_VISIBLE | WS_BORDER | WS_CHILD ,
+                                 50,600,350,20,
+                                 hwnd , NULL,NULL,NULL) ;
+
+                     CreateWindow("BUTTON", "SEARCH FOR ME",
+                                  WS_VISIBLE | WS_BORDER | WS_CHILD ,
+                                  420,600,150,20,
+                                  hwnd, (HMENU) 1 , NULL,NULL ) ;
+
+
+        buttontow =  CreateWindow("BUTTON", " EXIT ",
+                                  WS_VISIBLE | WS_BORDER | WS_CHILD ,
+                                  590,600,100,20,
+                                  hwnd, (HMENU)2 , NULL,NULL ) ;
+
+
+             break ;
+    case WM_COMMAND :
+
+        if (LOWORD(wParam) == 2)
+        {
+            PostQuitMessage (0);
+        }
+
+        if (LOWORD(wParam) == 1)
+        {
+            char *TextEntered = NULL;
+                    TextEntered =(char*)malloc  (sizeof (char)* 100) ;
+
+             int lengthCopied ;
+
+             lengthCopied = GetWindowText(Textfield, TextEntered , 99 ) ;
+
+             if (lengthCopied > 0 )
+             {
+                        // After this comment you can copy any text that you have just with the form i gave to you ,
+
+                 if ( strcmp(TextEntered, "Zakaria AbdelFattah Mohamed") == 0 )  // put stone type with no spaces and all in small ,
+                 {
+                     //yes,==0
+                     TextEntered = "              Sec : 2        B.N : 11"
+                                    "Responsibility: Program Coding From A to Z and Data Collecting and charge of Minerals Location data. \n"
+                                   "\n"
+                                   "  : \n"
+                                   "\n"
+                                   " \n"
+                                   "\n"
+                                   " \n"
+                                   "\n"
+                                   "Thanks For using our project and hope you found its information useful " ;
+
+                     ::MessageBeep(MB_ICONINFORMATION);
+                     ::MessageBox (hwnd , TextEntered , "Informations About this Stone" , MB_OKCANCEL | MB_ICONINFORMATION );
+                   ::MessageBeep(MB_ICONINFORMATION);
+                     ::MessageBox (hwnd , "Please Reenter The right name of A Stone all in small letters with no spaces ,\n"
+                                   "  thanks in Advance" , "The Porperties" , MB_OKCANCEL | MB_ICONINFORMATION );
+
+
+
+                        }
+                 free(TextEntered);
+            }
+                             break ;
+
+
+    case WM_DESTROY:
+            PostQuitMessage (0);       /* send a WM_QUIT to the message queue */
+            break;
+        default:                      /* for messages that we don't deal with */
+            return DefWindowProc (hwnd, message, wParam, lParam);
+    }
+
+    return 0;
+}

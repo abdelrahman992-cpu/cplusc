@@ -1,0 +1,3 @@
+g++ main.cpp -o PipePuzzle -lsfml-graphics -lsfml-window -lsfml-system
+
+./PipePuzzle

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=The Pipe Puzzle
+Comment=NetWalk Puzzle Game
+Exec=PipePuzzle
+Icon=pipe-puzzle
+Terminal=false
+Categories=Game;
+
